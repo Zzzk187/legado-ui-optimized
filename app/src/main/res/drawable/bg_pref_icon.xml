@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置项图标的圆形底。
+
+      "我的"页原本是 13 张完全同样的白卡片：同底色、同高度、同字重，
+     唯一的变化只有左边一个小图标，扫视时没有任何分组感。
+     给图标垫一层极淡的强调色圆底，卡片立刻出现"图标—标题—摘要"三段节奏，
+     而且不用改任何图片资源（图标本身维持原样）。
+
+     半径写成 999dp 而不是 20dp：这里永远是个圆，用超大半径比精确直径更稳——
+     图标容器尺寸将来被改大也不会变成圆角方块。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="999dp" />
+    <solid android:color="@color/md3_primary_container" />
+</shape>

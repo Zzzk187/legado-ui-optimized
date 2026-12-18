@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         iOS 风格悬浮胶囊底栏
+         选中指示器全部取消：iOS 的 tab bar 靠图标/文字变色表达选中，
+         不用大色块胶囊，避免在悬浮窄条里形成视觉过重的色斑。
+         ============================================================ -->
+
+    <!-- 默认（无指示器）：保留给已存在的引用 -->
+    <style name="Widget.Legado.BottomNav.ActiveIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/md3_primary_container</item>
+    </style>
+
+    <!-- 悬浮胶囊底栏用：指示器完全透明 -->
+    <style name="Widget.Legado.BottomNav.NoIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <!-- 图标尺寸：iOS tab bar 图标视觉重量更轻，22dp 比 24dp 更接近
+         注意：必须显式清掉 android:background —— Material3 的底栏默认背景
+         依赖 ?attr/colorSurfaceContainer，本工程的 AppTheme 不是 Material3
+         派生主题，取不到该属性会在 View 构造期抛
+         UnsupportedOperationException（TypedArray.getDrawable 解析失败）。
+         玻璃面由 ThemeBottomNavigationVIew 在运行时按高度现算。 -->
+    <style name="Widget.Legado.BottomNav"
+        parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@null</item>
+        <item name="itemIconSize">22dp</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Legado.BottomNav.NoIndicator</item>
+        <item name="itemRippleColor">@null</item>
+        <item name="itemPaddingTop">6dp</item>
+        <item name="itemPaddingBottom">6dp</item>
+    </style>
+</resources>

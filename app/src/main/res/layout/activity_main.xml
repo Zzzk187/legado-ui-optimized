@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     主界面：内容铺满 + 底部悬浮胶囊导航
+     ViewPager 不再与底栏分占上下两块，而是整屏铺满、
+     clipToPadding=false 让列表可以滚到胶囊下方透出来。
+     胶囊的圆角、玻璃面、投影都由 ThemeBottomNavigationVIew 在
+     onSizeChanged 里按实际高度（= 半径）现算，因此这里不写 background。
+     ============================================================ -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/view_pager_main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        tools:ignore="SpeakableTextPresentCheck" />
+
+    <!-- 注意：不能在这里用 parent=Widget.Material3.BottomNavigationView 的 style。
+         本工程 AppTheme 并非 MaterialComponents 派生，Material3 的 style 会带上
+         ThemeOverlay.Material3.*，NavigationBarView 构造时 checkMaterialTheme()
+         会抛 IllegalArgumentException。直接给属性就不触发主题检查。
+
+         尺寸取舍：iOS 悬浮 tab bar 净高约 50pt，58dp 显得墩；52dp 更挺拔。
+         左右各 16dp 让胶囊与内容区留出呼吸，底部 14dp 避免贴到系统栏。
+
+         **宽屏限宽**：原来 match_parent 在 1920 宽的平板上会拉成一条 1888dp 的长胶囊，
+         四个图标被扯得离得很远，读起来不像一组。iOS 在 iPad 上是限宽居中的 ——
+         这里跟同样的做法，但限制写在控件自己的 onMeasure 里（默认 560dp）。
+         注意**不要**在这里写 android:maxWidth —— View 基类不读这个属性，
+         写了是静默无效的（只有 TextView/ImageView 之类自己处理才认）。 -->
+    <io.legado.app.lib.theme.view.ThemeBottomNavigationVIew
+        android:id="@+id/bottom_navigation_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="14dp"
+        android:background="@null"
+        android:minHeight="52dp"
+        app:itemActiveIndicatorStyle="@style/Widget.Legado.BottomNav.NoIndicator"
+        app:itemIconSize="21dp"
+        app:itemPaddingBottom="5dp"
+        app:itemPaddingTop="5dp"
+        app:itemRippleColor="@null"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/main_bnv" />
+
+</FrameLayout>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书架列表条目 = 一张独立卡片。
+
+      设计意图（第二版）：
+      1) 层级。第一版四行文字全是 13sp 灰色，书名只大 3sp，扫视时眼睛没有落点。
+         现在书名 17sp / 中等字重 / 主文字色，其余元信息降到 12sp 次级灰，
+         作者与更新时间并到同一行，省掉一行纵向空间留给"读至/最新"两行。
+      2) 封面。补圆角（bg_cover_frame + clipToOutline），并在卡片底上留出
+         一圈内衬——书封是这张卡片唯一的"实物"，它立住了卡片才立得住。
+      3) 进度。原来是一条 2dp 的灰轨 + 右侧百分比，弱到看不见。现在把百分比
+         做成强调色的胶囊，进度条改为封面下方 3dp 的强调色细条，阅读位置
+         一眼可读，而且不占额外高度。
+      4) 触感。边缘描边极淡（card_stroke），靠明度差而不是线条分卡片。
+
+      兼容约束：所有 id 与方法名保持不变（BooksAdapterList / BooksAdapterList2
+      直接按 id 取控件），电视端复用同一布局与 bg_bookshelf_item 的焦点态。 -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cv_content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="6dp"
+    android:background="@drawable/bg_bookshelf_item"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="12dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp"
+    android:scrollbars="none"
+    tools:ignore="UnusedAttribute">
+
+    <!-- 封面：66x90 保持书封 2:3 比例。clipToOutline 让 bg_cover_frame 的 6dp 圆角
+         真正作用到图片上（ImageView 自己不裁圆角）。 -->
+    <io.legado.app.ui.widget.image.CoverImageView
+        android:id="@+id/iv_cover"
+        android:layout_width="66dp"
+        android:layout_height="90dp"
+        android:background="@drawable/bg_cover_frame"
+        android:clipToOutline="true"
+        android:contentDescription="@string/img_cover"
+        android:scaleType="centerCrop"
+        android:src="@drawable/image_cover_default"
+        android:transitionName="img_cover"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="UnusedAttribute" />
+
+    <!-- 封面下的阅读进度细条：宽度跟随封面（66dp），贴在封面下沿外 6dp。
+         只占 3dp 高度，不挤压任何文字。 -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pb_read_progress"
+        android:layout_width="66dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone"
+        app:indicatorColor="@color/accent"
+        app:layout_constraintLeft_toLeftOf="@+id/iv_cover"
+        app:layout_constraintTop_toBottomOf="@+id/iv_cover"
+        app:trackColor="@color/md3_surface_variant"
+        app:trackCornerRadius="2dp"
+        app:trackThickness="3dp"
+        tools:ignore="UnusedAttribute"
+        tools:visibility="visible" />
+
+    <!-- 右上角：未读徽标 / 刷新转圈。与书名同一基线，贴卡片右内沿。 -->
+    <FrameLayout
+        android:id="@+id/fl_has_new"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_name"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_name">
+
+        <io.legado.app.ui.widget.text.BadgeView
+            android:id="@+id/bv_unread"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right"
+            android:layout_margin="5dp"
+            android:includeFontPadding="false"
+            android:scrollbars="none"
+            tools:ignore="RtlHardcoded" />
+
+        <io.legado.app.ui.widget.anima.RotateLoading
+            android:id="@+id/rl_loading"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="right"
+            android:visibility="invisible"
+            app:loading_width="2dp"
+            tools:ignore="RtlHardcoded" />
+    </FrameLayout>
+
+    <!-- 书名：卡片的主视觉，17sp + 中等字重。 -->
+    <TextView
+        android:id="@+id/tv_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/primaryText"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toRightOf="@+id/iv_cover"
+        app:layout_constraintRight_toLeftOf="@id/fl_has_new"
+        app:layout_constraintTop_toTopOf="@+id/iv_cover"
+        tools:text="@string/book_name" />
+
+    <!-- 作者 + 更新时间：合并为一行元信息。作者图标降为 12dp 并去掉内边距，
+         让它像"标注"而不是第二个控件。 -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_author"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginTop="9dp"
+        android:contentDescription="@string/author"
+        android:scaleType="centerInside"
+        android:scrollbars="none"
+        android:src="@drawable/ic_author"
+        app:layout_constraintLeft_toLeftOf="@+id/tv_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_name"
+        app:tint="@color/tv_text_summary" />
+
+    <TextView
+        android:id="@+id/tv_author"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/author"
+        android:textColor="@color/tv_text_summary"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_author"
+        app:layout_constraintLeft_toRightOf="@+id/iv_author"
+        app:layout_constraintRight_toLeftOf="@+id/tv_last_update_time"
+        app:layout_constraintTop_toTopOf="@+id/iv_author"
+        tools:ignore="RtlSymmetry" />
+
+    <!-- 更新时间：靠右、11sp、更淡。它是"辅助信息"，不该和作者同权重。 -->
+    <TextView
+        android:id="@+id/tv_last_update_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text=""
+        android:textColor="@color/tv_text_summary"
+        android:textSize="11sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/tv_author"
+        app:layout_constraintRight_toRightOf="parent"
+        tools:ignore="TextContrastCheck" />
+
+    <!-- 读至：整行都是"读到哪儿"的语义，章节名用主文字色而不是灰，
+         因为它是用户回来续读的锚点，必须比"最新章"更容易找到。 -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_read"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginTop="11dp"
+        android:contentDescription="@string/read_dur_progress"
+        android:scaleType="centerInside"
+        android:scrollbars="none"
+        android:src="@drawable/ic_history"
+        app:layout_constraintLeft_toLeftOf="@+id/tv_name"
+        app:layout_constraintTop_toBottomOf="@+id/iv_author"
+        app:tint="@color/accent" />
+
+    <TextView
+        android:id="@+id/tv_read"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:scrollbars="none"
+        android:text="@string/read_dur_progress"
+        android:textColor="@color/primaryText"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_read"
+        app:layout_constraintLeft_toRightOf="@+id/iv_read"
+        app:layout_constraintRight_toLeftOf="@+id/tv_read_percent"
+        app:layout_constraintTop_toTopOf="@+id/iv_read" />
+
+    <!-- 百分比胶囊：强调色的浅底 + 强调色文字。放右侧，和"读至"同一行。 -->
+    <TextView
+        android:id="@+id/tv_read_percent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_progress_pill"
+        android:includeFontPadding="false"
+        android:minWidth="34dp"
+        android:paddingStart="6dp"
+        android:paddingTop="1dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="1dp"
+        android:textColor="@color/accent"
+        android:textSize="10sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_read"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/iv_read"
+        tools:text="60%"
+        tools:visibility="visible" />
+
+    <!-- 最新章：最弱的一层，灰、单行、被裁切也没关系。 -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_last"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginTop="9dp"
+        android:contentDescription="@string/lasted_show"
+        android:scaleType="centerInside"
+        android:scrollbars="none"
+        android:src="@drawable/ic_book_last"
+        app:layout_constraintLeft_toLeftOf="@+id/tv_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_read"
+        app:tint="@color/tv_text_summary" />
+
+    <TextView
+        android:id="@+id/tv_last"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:scrollbars="none"
+        android:text="@string/lasted_show"
+        android:textColor="@color/tv_text_summary"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_last"
+        app:layout_constraintLeft_toRightOf="@+id/iv_last"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/iv_last"
+        tools:ignore="TextContrastCheck" />
+
+    <View
+        android:id="@+id/vw_foreground"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="?android:attr/selectableItemBackground"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        tools:layout_editor_absoluteX="0dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

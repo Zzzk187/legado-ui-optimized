@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  书架书籍卡片底。
+
+  改造前的 items 是裸内容直接排在页面底色上 —— 桌面版宽屏下会显得"摊开一片"，
+  一本书和它的邻居之间没有任何边界，眼睛要靠行距去猜分组。
+
+  iOS / Notion / Linear 这类界面的通行做法是：**每一条都是一块独立的面板**。
+  这样即使内容稀疏，页面也有节奏。三件事缺一不可：
+  - fill：面板色要和白底拉开一点点（不是纯白，纯白在亮色下看不出边界）
+  - corner 16dp：卡片圆角要明显大于内部元素（封面 12dp），形成层次
+  - 无描边：这里刻意不加 stroke —— 书架是列表，几十张卡片都描边会变"花格布"，
+    界面上唯一该有描边的是浮层面板（对话框/菜单）。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/bookshelf_item_card" />
+    <corners android:radius="16dp" />
+</shape>

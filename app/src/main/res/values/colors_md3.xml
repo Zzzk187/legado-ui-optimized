@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         Material 3 扩展语义色令牌（亮色）
+         优先引用会随 DayNight 自动切换的既有语义色，
+         保证与 ThemeStore 动态换肤兼容；确需独立取值的才写死。
+         ============================================================ -->
+
+    <!-- 表面层级：low(页面底) < high(卡片) < elevated(浮层) -->
+    <color name="legado_color_surface_low">@color/md3_surface</color>
+    <color name="legado_color_surface_high">@color/md3_surface_container</color>
+    <color name="legado_color_surface_elevated">@color/md3_surface_variant</color>
+    <color name="legado_color_outline">@color/card_stroke</color>
+    <color name="legado_color_outline_strong">@color/card_stroke_strong</color>
+    <color name="legado_color_accent_soft">@color/md3_primary_container</color>
+    <color name="legado_color_scrim">@color/transparent50</color>
+
+    <!-- 状态色 -->
+    <color name="legado_color_success">@color/success</color>
+    <color name="legado_color_on_success">@color/white</color>
+    <color name="legado_color_warning">#FFF9A825</color>
+    <color name="legado_color_on_warning">@color/md_grey_900</color>
+</resources>

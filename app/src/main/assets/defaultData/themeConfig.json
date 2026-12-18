@@ -1,0 +1,50 @@
+[
+  {
+    "themeName": "墨色",
+    "isNightTheme": false,
+    "primaryColor": "#E3ECE8",
+    "accentColor": "#1F4A3F",
+    "backgroundColor": "#F6F6F4",
+    "bottomBackground": "#FFFFFF"
+  },
+  {
+    "themeName": "宣纸",
+    "isNightTheme": false,
+    "primaryColor": "#EFE7D8",
+    "accentColor": "#8A6A45",
+    "backgroundColor": "#FBF8F1",
+    "bottomBackground": "#FFFFFF"
+  },
+  {
+    "themeName": "青瓷",
+    "isNightTheme": false,
+    "primaryColor": "#E2EBE9",
+    "accentColor": "#335C55",
+    "backgroundColor": "#F6F7F6",
+    "bottomBackground": "#FFFFFF"
+  },
+  {
+    "themeName": "赤陶",
+    "isNightTheme": false,
+    "primaryColor": "#F3E1D8",
+    "accentColor": "#9C4A33",
+    "backgroundColor": "#FAF6F3",
+    "bottomBackground": "#FFFFFF"
+  },
+  {
+    "themeName": "墨夜",
+    "isNightTheme": true,
+    "primaryColor": "#1E2A26",
+    "accentColor": "#9BC0B2",
+    "backgroundColor": "#121212",
+    "bottomBackground": "#1C1C1B"
+  },
+  {
+    "themeName": "A屏黑",
+    "isNightTheme": true,
+    "primaryColor": "#000000",
+    "accentColor": "#FFFFFF",
+    "backgroundColor": "#000000",
+    "bottomBackground": "#000000"
+  }
+]

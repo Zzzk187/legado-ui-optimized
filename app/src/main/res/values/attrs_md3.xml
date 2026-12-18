@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         Legado Material 3 语义令牌
+         说明：Material Components 库已提供 colorSurface / colorPrimaryContainer
+         等标准属性；这里只补充库未覆盖的语义与尺寸令牌。
+         所有语义色均通过 ?attr/ 引用，兼容项目现有的动态换肤机制。
+         ============================================================ -->
+
+    <!-- 扩展表面色 -->
+    <attr name="legadoColorSurfaceLow" format="color|reference" />
+    <attr name="legadoColorSurfaceHigh" format="color|reference" />
+    <attr name="legadoColorSurfaceElevated" format="color|reference" />
+    <attr name="legadoColorScrim" format="color|reference" />
+
+    <!-- 描边与强调柔色 -->
+    <attr name="legadoColorOutline" format="color|reference" />
+    <attr name="legadoColorOutlineStrong" format="color|reference" />
+    <attr name="legadoColorAccentSoft" format="color|reference" />
+
+    <!-- 状态色 -->
+    <attr name="legadoColorSuccess" format="color|reference" />
+    <attr name="legadoColorOnSuccess" format="color|reference" />
+    <attr name="legadoColorWarning" format="color|reference" />
+    <attr name="legadoColorOnWarning" format="color|reference" />
+
+    <!-- 圆角令牌（MD3 shape scale） -->
+    <attr name="legadoRadiusXs" format="dimension" />
+    <attr name="legadoRadiusSm" format="dimension" />
+    <attr name="legadoRadiusMd" format="dimension" />
+    <attr name="legadoRadiusLg" format="dimension" />
+    <attr name="legadoRadiusXl" format="dimension" />
+    <attr name="legadoRadiusFull" format="dimension" />
+
+    <!-- 字阶令牌（MD3 type scale） -->
+    <attr name="legadoTextDisplay" format="dimension" />
+    <attr name="legadoTextHeadline" format="dimension" />
+    <attr name="legadoTextTitleLarge" format="dimension" />
+    <attr name="legadoTextTitleMedium" format="dimension" />
+    <attr name="legadoTextTitleSmall" format="dimension" />
+    <attr name="legadoTextBodyLarge" format="dimension" />
+    <attr name="legadoTextBodyMedium" format="dimension" />
+    <attr name="legadoTextBodySmall" format="dimension" />
+    <attr name="legadoTextLabelLarge" format="dimension" />
+    <attr name="legadoTextLabelMedium" format="dimension" />
+    <attr name="legadoTextLabelSmall" format="dimension" />
+
+    <!-- 间距令牌（MD3 8dp baseline grid） -->
+    <attr name="legadoSpacingXs" format="dimension" />
+    <attr name="legadoSpacingSm" format="dimension" />
+    <attr name="legadoSpacingMd" format="dimension" />
+    <attr name="legadoSpacingLg" format="dimension" />
+    <attr name="legadoSpacingXl" format="dimension" />
+</resources>

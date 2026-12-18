@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MD3 inset divider：两侧缩进 16dp，配合卡片条目形成层次感。
+     颜色走 @color 语义色，兼容亮色/暗色/E-Ink 换肤。 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="16dp"
+    android:insetRight="16dp">
+    <shape android:shape="rectangle">
+        <size android:height="1dp" />
+        <solid android:color="@color/bg_divider_line" />
+    </shape>
+</inset>

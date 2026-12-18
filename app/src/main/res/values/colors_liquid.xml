@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     液态玻璃令牌（亮色）
+
+     现在底下垫的是**真模糊位图**（GlassBlur 截屏 + Toolkit.blur），
+     所以这里的 alpha 语义变了：不再是"假装透明"，而是**控制糊痕的可见度**。
+
+     alpha 取舍的精算：
+     - 有真糊垫底时，背后的文字已被糊成一片低对比色块，不会再干扰可读性；
+       所以不需要靠高 alpha 去盖内容。
+     - 但 alpha 太低会有两个毛病：① 糊痕太抢眼，底栏显得"脏"；
+       ② 图案复杂的页面（彩色封面墙）会让图标对比度不稳。
+     - 0x9E（62%）是这三者交点：能看见背后色块在动（通透感成立），
+       糊痕又被压到"背景质感"而非"画面主体"，图标文字始终清晰。
+
+     对比上一版 0xDE（87%）：那版几乎完全盖住了糊面，等于白做了一次模糊。
+     ============================================================ -->
+<resources>
+    <color name="glass_surface_nav">#9EFFFFFF</color>
+    <color name="glass_surface_nav_night">#B31C1C1E</color>
+
+    <!-- 顶部内高光：模拟光线掠过圆角上沿。
+         有糊面之后高光要比拟态版更克制 —— 糊面本身已经提供了层次，
+         再叠一层厚高光就会发白、糊面白做。 -->
+    <color name="glass_highlight_nav">#8CFFFFFF</color>
+    <color name="glass_highlight_nav_night">#2EFFFFFF</color>
+
+    <!-- 描边：玻璃轮廓的唯一来源，必须 ≥1px 可见。
+         亮色下用极淡的黑（白背景上的白描边等于没画） -->
+    <color name="glass_stroke_nav">#14000000</color>
+    <color name="glass_stroke_nav_night">#1FFFFFFF</color>
+
+    <!-- 选中态浅染：iOS 选中不做大色块，只把图标/文字换成强调色，
+         再加一层极淡的同色晕印，视觉上"活了"但不抢眼。
+         色相须与 md3_primary(#1F4A3F) 同源 —— 底栏选中态自己染一个别的色，
+         会立刻显出"配色不一致"，这也是旧版靛蓝+绿晕看着别扭的原因之一。 -->
+    <color name="glass_selected_nav">#141F4A3F</color>
+    <color name="glass_selected_nav_night">#1F9BC0B2</color>
+
+    <!-- ===== 通用浮层面板（GlassView 用；弹窗 / 阅读菜单 / 搜索栏 / 卡片） =====
+
+         为什么和底栏用不同的 alpha：
+         底栏底下永远是"列表"，色块大、对比低，透 38% 也稳；
+         浮层面板底下可能是封面墙、正文、图片 —— 内容更杂，
+         透太多会让面板上的文字读起来发飘。所以面板给 78%，
+         底栏给 62%：同一套材质，按"背后有多吵"分档。 -->
+    <color name="glass_surface_panel">#C7FFFFFF</color>
+    <color name="glass_surface_panel_night">#D91C1C1E</color>
+    <color name="glass_stroke_panel">#14000000</color>
+    <color name="glass_stroke_panel_night">#1FFFFFFF</color>
+
+    <!-- ===== 书架书籍卡片 =====
+
+         关键约束：主题的 backgroundColor 是**用户偏好里存的值**
+         （ThemeStore.KEY_BACKGROUND_COLOR），实测这台设备是 #F6F7F9 ——
+         偏冷蓝的灰，不是本项目 XML 里的 #F7F7F5。
+         也就是说卡片色不能按"XML 里写的页面底色"去调，
+         否则在别的设备/别的已存设置上就会再次撞色。
+
+         所以这里选的是**中性**的 #FFFFFF 与一点暖灰过渡，
+         而不是刻意做暖米白：
+         - #FFFFFF 在任何浅色底上都成立（白卡片是通用语言），
+           不会和偏蓝的底撞出"脏"的感觉；
+         - 之前用的 #FCFCFA（微暖）在偏冷的 #F6F7F9 上会显出一丝黄，
+           那个黄在浅色界面里就是"旧"的代名词。
+
+         纯白卡片靠圆角 + 间距区分层级，不靠明度差 ——
+         明度差在浅色体系里几乎不可辨，反而会糊成一片。 -->
+    <color name="bookshelf_item_card">#FFFFFF</color>
+    <color name="bookshelf_item_card_pressed">#F4F5F7</color>
+    <!-- 订阅页图标外圈：亮色下白图标自带白底，描边能防"白碰白"糊边 -->
+
+    <color name="rss_icon_ring">#14000000</color>
+    <!-- 订阅页图标遮罩：亮色下完全透明（图标原色就该亮着） -->
+
+    <color name="rss_icon_scrim">#00000000</color>
+    <!-- 按压态取页面底的近似值：按下去是"回到纸面"，比加深阴影自然。 -->
+    <color name="rss_icon_chip">#F2F3F5</color>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         Material 3 形状 / 字阶 / 间距令牌具体值
+         由 attrs_md3.xml 声明，经 Base.AppTheme 注入主题。
+         ============================================================ -->
+
+    <!-- Shape scale（圆角） -->
+    <dimen name="legado_radius_xs">4dp</dimen>
+    <dimen name="legado_radius_sm">8dp</dimen>
+    <dimen name="legado_radius_md">12dp</dimen>
+    <dimen name="legado_radius_lg">16dp</dimen>
+    <dimen name="legado_radius_xl">28dp</dimen>
+    <!-- 全圆角：用于 FAB / 头像 / 胶囊按钮 -->
+    <dimen name="legado_radius_full">9999dp</dimen>
+
+    <!-- Type scale（MD3 字阶，单位 sp） -->
+    <dimen name="legado_text_display">45sp</dimen>
+    <dimen name="legado_text_headline">28sp</dimen>
+    <dimen name="legado_text_title_large">22sp</dimen>
+    <dimen name="legado_text_title_medium">16sp</dimen>
+    <dimen name="legado_text_title_small">14sp</dimen>
+    <dimen name="legado_text_body_large">16sp</dimen>
+    <dimen name="legado_text_body_medium">14sp</dimen>
+    <dimen name="legado_text_body_small">12sp</dimen>
+    <dimen name="legado_text_label_large">14sp</dimen>
+    <dimen name="legado_text_label_medium">12sp</dimen>
+    <dimen name="legado_text_label_small">11sp</dimen>
+
+    <!-- Spacing scale（8dp baseline grid） -->
+    <dimen name="legado_spacing_xs">4dp</dimen>
+    <dimen name="legado_spacing_sm">8dp</dimen>
+    <dimen name="legado_spacing_md">16dp</dimen>
+    <dimen name="legado_spacing_lg">24dp</dimen>
+    <dimen name="legado_spacing_xl">32dp</dimen>
+</resources>

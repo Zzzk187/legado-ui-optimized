@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 扩展语义色令牌（暗色），与 values/colors_md3.xml 一一对应 -->
+
+    <!-- 表面层级 -->
+    <color name="legado_color_surface_low">@color/md3_surface</color>
+    <color name="legado_color_surface_high">@color/md3_surface_container</color>
+    <color name="legado_color_surface_elevated">@color/md3_surface_variant</color>
+    <color name="legado_color_outline">@color/card_stroke</color>
+    <color name="legado_color_outline_strong">@color/card_stroke_strong</color>
+    <color name="legado_color_accent_soft">@color/md3_primary_container</color>
+    <color name="legado_color_scrim">#50000000</color>
+
+    <!-- 状态色 -->
+    <color name="legado_color_success">#FF81C784</color>
+    <color name="legado_color_on_success">@color/md_grey_900</color>
+    <color name="legado_color_warning">#FFFFB74D</color>
+    <color name="legado_color_on_warning">@color/md_grey_900</color>
+</resources>

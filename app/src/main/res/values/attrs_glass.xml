@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GlassView 的自定义属性。
+     刻意做得很少：玻璃的可调项本该少 —— 多一个参数就多一种"各页面不一致"的
+     机会，而全局视觉统一恰恰是这次改造的目标。
+     真要特例化，优先在代码里用 setBlurTarget 换底层，而不是加新参数。 -->
+<resources>
+    <!-- 模糊半径。14 是"糊得开、又不至于糊成一坨"的折中；
+         降采样后作用在 1/4 尺寸上，等效于原图 56px 的观感 -->
+    <attr name="glassBlurRadius" format="integer" />
+
+    <!-- 圆角（dp）。传 -1 表示胶囊（自动取高度一半） -->
+    <attr name="glassCornerRadius" format="float" />
+
+    <!-- 截不到底层时的不透明度（0~1，默认 0.94） -->
+    <attr name="glassFallbackAlpha" format="float" />
+
+    <!-- 要模糊的那个 View 的 id（同一棵视图树内） -->
+    <attr name="glassTarget" format="reference" />
+
+    <declare-styleable name="GlassView">
+        <attr name="glassBlurRadius" />
+        <attr name="glassCornerRadius" />
+        <attr name="glassFallbackAlpha" />
+        <attr name="glassTarget" />
+    </declare-styleable>
+</resources>

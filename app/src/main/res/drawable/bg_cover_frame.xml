@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 封面框：给书封一个圆角与极淡底色。
+
+     CoverImageView 是普通 ImageView，自身不处理圆角。这里配 outlineProvider="background"
+     + clipToOutline="true" 让系统按 background 的 shape 生成 outline 再裁剪 ——
+     这是 ImageView 得到真实圆角（且不额外包一层 View、不破坏 binding 路径）的干净做法。
+     底色用 surface_variant，图片加载前的空窗不会露出刺眼的白块。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="6dp" />
+    <solid android:color="@color/md3_surface_variant" />
+</shape>

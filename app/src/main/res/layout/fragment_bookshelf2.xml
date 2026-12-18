@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <io.legado.app.ui.widget.TitleBar
+        android:id="@+id/title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:attachToActivity="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/bookshelf" />
+
+    <include
+        android:id="@+id/shelf_header"
+        layout="@layout/view_bookshelf_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/title_bar" />
+
+    <!-- 列表左右各 8dp + item 自身 6dp，合计 14dp 的页边。
+         宽屏下这张表如果再拉满就会变成"一行字横跨整块屏幕"，
+         眼睛从书名扫到最右要滑过一米——那是表格的做法，不是阅读 App。
+         这里把内容宽收到 880dp 并居中。
+
+         **踩坑记录**：一开始写的是 android:maxWidth="880dp"，
+         那对 ConstraintLayout 的子 View 同样无效（这个属性只有
+         TextView/ImageView 之类自己读的控件才认，ViewGroup 一律忽略）。
+         ConstraintLayout 的正确写法是三件套：
+           layout_width="0dp" + 左右两条约束 + app:layout_constraintWidth_max
+         并且要开 app:layout_constrainedWidth="true"，否则 max 不参与求解。
+         宽度被 max 裁住之后，默认水平 bias 0.5 会把它居中 —— 不用再写 bias。
+
+         880dp 的依据：书名 + 三条元信息 + 右侧留白，再宽就只是空白；
+         手机上永远小于 880dp，行为与改前完全一致。 -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refresh_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintWidth_max="880dp"
+        app:layout_constraintTop_toBottomOf="@+id/shelf_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <io.legado.app.ui.widget.recycler.RecyclerViewAtPager2
+            android:id="@+id/rv_bookshelf"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            tools:listitem="@layout/item_bookshelf_list" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <io.legado.app.ui.widget.recycler.scroller.FastScroller
+        android:id="@+id/fast_scroller"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/fastscroll_scrollbar_margin_top"
+        android:layout_marginBottom="@dimen/fastscroll_scrollbar_margin_bottom"
+        app:layout_constraintTop_toTopOf="@id/refresh_layout"
+        app:layout_constraintBottom_toBottomOf="@id/refresh_layout"
+        app:layout_constraintEnd_toEndOf="@id/refresh_layout" />
+
+    <TextView
+        android:id="@+id/tv_empty_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="16dp"
+        android:gravity="center"
+        android:text="@string/bookshelf_empty"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/shelf_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        tools:text="TextView" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

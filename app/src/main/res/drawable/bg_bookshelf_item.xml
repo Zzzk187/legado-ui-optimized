@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  书架书籍卡片的背景（常态卡片 + 按压/焦点反馈）。
+
+  为什么要新建一个 selector，而不是在布局里写 android:background="@drawable/bg_bookshelf_item_card"
+  再叠一层 foreground：
+  这套 item 布局被**电视端**复用（原来的背景是 bg_item_focused_on_tv，
+  只在 state_focused 时给色）。一个 View 只有一份 background，
+  所以卡片底色和状态反馈必须在同一个 selector 里表达，
+  否则要动布局结构（多包一层）—— 那会让 ConstraintLayout 的约束全要重排。
+
+  状态顺序有讲究：focused 放最前面，其次 pressed，最后才是常态。
+  selector 是"先匹配命中者"，把常态放前面会让另外两条永远不触发。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/btn_bg_press" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bookshelf_item_card_pressed" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bookshelf_item_card" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</selector>

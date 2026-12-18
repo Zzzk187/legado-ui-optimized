@@ -1,0 +1,26 @@
+*.iml
+.gradle
+local.properties
+.DS_Store
+/build
+build/
+/captures
+.externalNativeBuild
+/release
+/tmp
+node_modules/
+/app/app
+/app/google
+/app/gradle.properties
+package-lock.json
+.idea/
+# Kotlin 2.0
+.kotlin/
+.cxx
+.vscode
+# 本地 UI 改造验证产物
+/MD3参考版/
+/验证截图/
+/.out/
+/设计稿/
+/tmp_prefs*.xml
