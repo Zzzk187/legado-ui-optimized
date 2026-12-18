@@ -82,14 +82,13 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
             AppLog.put("加载阅读记录失败", it)
         }
         execute {
-            appDb.bookDao.flowAll().mapLatest { books ->
+            appDb.bookDao.flowBookshelfBooks().mapLatest { books ->
                 val keys = arrayListOf<String>()
-                books.filterNot { it.isNotShelf }
-                    .forEach {
-                        keys.add("${it.name}-${it.author}")
-                        keys.add(it.name)
-                        keys.add(it.bookUrl)
-                    }
+                books.forEach {
+                    keys.add("${it.name}-${it.author}")
+                    keys.add(it.name)
+                    keys.add(it.bookUrl)
+                }
                 keys
             }.catch {
                 AppLog.put("发现列表界面获取书籍数据失败\n${it.localizedMessage}", it)

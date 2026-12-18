@@ -34,7 +34,9 @@ object BookSourceCheckController {
             val sources = if (urls == null) appDb.bookSourceDao.all else urls.distinct()
                 .chunked(BOOK_SOURCE_QUERY_CHUNK_SIZE).flatMap { appDb.bookSourceDao.getBookSources(it) }
             val states = if (urls == null) appDb.bookSourceDao.allCheckStates() else
-                sources.mapNotNull { appDb.bookSourceDao.getCheckState(it.bookSourceUrl) }
+                appDb.bookSourceDao.getCheckStates(sources.map { it.bookSourceUrl })
+                    .associateBy { it.bookSourceUrl }
+                    .let { stateMap -> sources.mapNotNull { stateMap[it.bookSourceUrl] } }
             result = ReturnData().setData(mapOf(
                 "sources" to sources,
                 "states" to states,
@@ -54,9 +56,12 @@ object BookSourceCheckController {
         val parts = arrayListOf<BookSourcePart>()
         var changed = false
         appDb.runInTransaction {
+            val urls = submitted.map { it.bookSourceUrl }
+            val currentMap = appDb.bookSourceDao.getCheckSources(urls).associateBy { it.bookSourceUrl }
+            val partMap = appDb.bookSourceDao.getBookSourceParts(urls).associateBy { it.bookSourceUrl }
             submitted.forEach { source ->
-                val current = appDb.bookSourceDao.getBookSource(source.bookSourceUrl)
-                val part = appDb.bookSourceDao.getBookSourcePart(source.bookSourceUrl)
+                val current = currentMap[source.bookSourceUrl]
+                val part = partMap[source.bookSourceUrl]
                 if (current == null || part == null || current.checkContent() != source.checkContent()) {
                     changed = true
                 } else parts.add(part)

@@ -301,9 +301,18 @@ object CacheBook {
             val requestBook = book
             val source = bookSource
             if (source.supportContentBatch()) {
-                val chapters = downloads.waitingIndexes().asSequence()
-                    .filter { downloads.canBatch(it) }
-                    .mapNotNull { appDb.bookChapterDao.getChapter(requestBook.bookUrl, it) }
+                // 原来每个待下载 index 一次 getChapter 点查（最多 50 次独立 Cursor）。
+                // 改为一次范围查 + Map 命中，与 ReadBook 预下载同构，减少 SQLite 往返与对象分配。
+                val indexes = downloads.waitingIndexes().filter { downloads.canBatch(it) }
+                val chapterMap = if (indexes.isEmpty()) emptyMap() else {
+                    appDb.bookChapterDao.getChapterList(
+                        requestBook.bookUrl,
+                        indexes.min(),
+                        indexes.max()
+                    ).associateBy { it.index }
+                }
+                val chapters = indexes.asSequence()
+                    .mapNotNull { chapterMap[it] }
                     .filter { !it.isVolume && !BookHelp.hasContent(requestBook, it) }
                     .filterNot { needsResourceRefresh(requestBook, it) }
                     .take(source.contentBatchSize()).toList()

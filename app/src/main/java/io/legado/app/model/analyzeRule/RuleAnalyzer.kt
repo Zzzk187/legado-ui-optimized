@@ -318,7 +318,7 @@ class RuleAnalyzer(data: String, code: Boolean = false) {
             if (chompCodeBalanced('{', '}')) {
                 val frv = fr(queue.substring(posPre + startStep, pos - endStep))
                 if (!frv.isNullOrEmpty()) {
-                    st.append(queue.substring(startX, posPre) + frv) //压入内嵌规则前的内容，及内嵌规则解析得到的字符串
+                    st.append(queue, startX, posPre).append(frv) //压入内嵌规则前的内容，及内嵌规则解析得到的字符串
                     startX = pos //记录下次规则起点
                     continue //获取内容成功，继续选择下个内嵌规则
                 }
@@ -348,12 +348,7 @@ class RuleAnalyzer(data: String, code: Boolean = false) {
             val posPre = pos //记录consumeTo匹配位置
             if (consumeTo(endStr)) {
                 val frv = fr(queue.substring(posPre, pos))
-                st.append(
-                    queue.substring(
-                        startX,
-                        posPre - startStr.length
-                    ) + frv
-                ) //压入内嵌规则前的内容，及内嵌规则解析得到的字符串
+                st.append(queue, startX, posPre - startStr.length).append(frv) //压入内嵌规则前的内容，及内嵌规则解析得到的字符串
                 pos += endStr.length //跳过结束字符串
                 startX = pos //记录下次规则起点
             }

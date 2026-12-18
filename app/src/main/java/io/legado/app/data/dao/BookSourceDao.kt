@@ -282,6 +282,17 @@ interface BookSourceDao {
     @Query("select * from book_sources_part where bookSourceUrl = :key")
     fun getBookSourcePart(key: String): BookSourcePart?
 
+    /** 检验专用：分批读取书源精简信息，规避 SQLite 的 IN 参数上限 */
+    @Transaction
+    fun getBookSourceParts(keys: List<String>): List<BookSourcePart> {
+        val result = ArrayList<BookSourcePart>()
+        keys.chunked(900) { part -> result.addAll(getBookSourcePartsChunk(part)) }
+        return result
+    }
+
+    @Query("select * from book_sources_part where bookSourceUrl in (:keys)")
+    fun getBookSourcePartsChunk(keys: List<String>): List<BookSourcePart>
+
     @Query("select count(*) from book_sources")
     fun allCount(): Int
 

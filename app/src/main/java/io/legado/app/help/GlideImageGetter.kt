@@ -14,6 +14,7 @@ import androidx.lifecycle.Lifecycle
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.gif.GifDrawable
 import com.bumptech.glide.request.target.CustomTarget
+import com.bumptech.glide.request.target.Target
 import com.bumptech.glide.request.transition.Transition
 import io.legado.app.model.analyzeRule.AnalyzeUrl.Companion.paramPattern
 import io.legado.app.utils.GSON
@@ -92,7 +93,13 @@ class GlideImageGetter(
             val urlOptionStr = source.substring(urlMatcher.end())
             urlOption = GSON.fromJsonObject<Map<String, String>>(urlOptionStr).getOrNull()
         }
-        val target = ImageTarget(urlDrawable, source, urlOption)
+        // 仅对明确指定了 width/style 的正文图按显示宽度降采样；
+        // 无 urlOption 或未指定尺寸的分支必须按原图解码（显示矩形直接取 intrinsic 尺寸），不能动。
+        val targetWidth = if (urlOption != null &&
+            (urlOption["width"] != null || urlOption["style"] != null) &&
+            availableWidth > 0
+        ) availableWidth else Target.SIZE_ORIGINAL
+        val target = ImageTarget(urlDrawable, source, urlOption, targetWidth)
         var options = RequestOptions()
         if (sourceOrigin != null) {
             options = options.set(OkHttpModelLoader.sourceOriginOption, sourceOrigin)
@@ -252,8 +259,9 @@ class GlideImageGetter(
     private inner class ImageTarget(
         private val urlDrawable: GlideUrlDrawable,
         private val source: String,
-        private val urlOption: Map<String, String>?
-    ) : CustomTarget<Drawable>() {
+        private val urlOption: Map<String, String>?,
+        targetWidth: Int = Target.SIZE_ORIGINAL
+    ) : CustomTarget<Drawable>(targetWidth, Target.SIZE_ORIGINAL) {
 
         override fun onResourceReady(
             drawable: Drawable,
