@@ -1,0 +1,12 @@
+# Baseline Profile — 冷启动到书架首屏热路径
+# 语法: 整类规则 L<类全限定名>;（不带 flags）；方法规则 HSPL<类>;-><方法>(<参数>)<返回>
+# 说明: 这些类在冷启动首次展示书架时必然加载，提前 AOT 编译可免解释/JIT。
+# Application
+Lio/legado/app/App;
+# 启动页 -> 主界面
+Lio/legado/app/ui/welcome/WelcomeActivity;
+Lio/legado/app/ui/main/MainActivity;
+Lio/legado/app/ui/main/MainViewModel;
+# 首屏 Fragment 基类与书架页
+Lio/legado/app/base/BaseFragment;
+Lio/legado/app/ui/main/bookshelf/BaseBookshelfFragment;

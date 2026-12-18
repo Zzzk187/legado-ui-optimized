@@ -292,6 +292,9 @@ dependencies {
     implementation(libs.splitties.systemservices)
     implementation(libs.splitties.views)
 
+    //Baseline Profile 安装器：让 ART 应用 baseline-prof.txt 的 AOT 规则
+    implementation(libs.androidx.profileinstaller)
+
     //room sql语句不高亮解决方法https://issuetracker.google.com/issues/234612964#comment6
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
