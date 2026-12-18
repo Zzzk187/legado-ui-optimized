@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     书架内容页（单组书籍列表）
+
+     **为什么从 FrameLayout 换成 ConstraintLayout**
+     这个文件原来是个 FrameLayout：两张子 View 都 match_parent，靠叠放关系布局。
+     FrameLayout 没有任何"最大宽度"能力 —— android:maxWidth 对 ViewGroup 的子 View
+     完全无效（只有 TextView/ImageView 这类自己在 onMeasure 里读它的控件才认），
+     所以想在宽屏上限宽，就必须换成能表达宽度的父容器。
+
+     限宽这件事的必要性：本机是 1920x1080 的平板横屏，一张卡片横跨 1900px，
+     书名在左、右侧全空 —— 眼睛要横着扫过一整块屏才读完一条元信息。
+     iPad 上的列表都是收窄居中的，这里对齐同样的处理：内容最大 640dp，
+     超出部分由左右两条约束 + layout_constraintWidth_max 裁掉并自动居中
+     （0dp 宽 + 双边约束时 bias 默认 0.5）。
+
+     手机（通常 360–430dp）永远小于 640dp，约束自动退化为 match_parent，
+     行为与改造前完全一致 —— 这是"宽屏优化不影响手机"的关键。
+     ============================================================ -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 注意 layout_constrainedWidth 必须为 true，
+         否则 constraintWidth_max 不参与求解、被静默忽略 ——
+         这是 ConstraintLayout 里最常踩的一组开关。 -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refresh_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintWidth_max="640dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <io.legado.app.ui.widget.recycler.scroller.FastScrollRecyclerView
+            android:id="@+id/rv_bookshelf"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            tools:listitem="@layout/item_bookshelf_list" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <TextView
+        android:id="@+id/tv_empty_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="16dp"
+        android:gravity="center"
+        android:text="@string/bookshelf_empty"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="TextView" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

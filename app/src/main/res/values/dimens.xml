@@ -1,0 +1,57 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="nav_header_vertical_spacing">8dp</dimen>
+    <dimen name="nav_header_height">176dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <dimen name="font_size_normal">14sp</dimen>
+    <dimen name="font_size_middle">16sp</dimen>
+    <dimen name="font_size_large">18sp</dimen>
+
+    <dimen name="fast_scroll_min_thumb_height">24dp</dimen>
+
+    <dimen name="line_height">0.8dp</dimen>
+    <dimen name="shadow_height">10dp</dimen>
+
+    <dimen name="desc_icon_size">18sp</dimen>
+
+    <dimen name="toolbar_elevation">4dp</dimen>
+
+    <dimen name="fastscroll_bubble_radius">44dp</dimen>
+    <dimen name="fastscroll_bubble_size">88dp</dimen>
+    <dimen name="fastscroll_bubble_textsize">48sp</dimen>
+    <dimen name="fastscroll_bubble_padding">16dp</dimen>
+
+    <dimen name="fastscroll_handle_height">40dp</dimen>
+    <dimen name="fastscroll_handle_width">8dp</dimen>
+    <dimen name="fastscroll_handle_radius">0dp</dimen>
+
+    <dimen name="fastscroll_track_width">2dp</dimen>
+
+    <dimen name="fastscroll_scrollbar_margin_top">8dp</dimen>
+    <dimen name="fastscroll_scrollbar_margin_bottom">8dp</dimen>
+    <dimen name="fastscroll_scrollbar_padding_start">8dp</dimen>
+    <dimen name="fastscroll_scrollbar_padding_end">8dp</dimen>
+
+    <dimen name="fixed_height_bottom_padding">8dp</dimen>
+
+    <!-- ===== 宽屏内容内边距 =====
+
+         给"主界面各列表"用的横向内边距。手机上保持 8dp（与列表自身的默认边距一致），
+         宽屏（sw600dp 及以上）加大到 120dp，把内容收到中间，避免
+         1920px 的屏上一条设置项/一个网格铺满整条屏。
+
+         为什么要做成 dimen + values-sw600dp 两套，而不是在代码里算：
+         这是**纯展示**参数，跟着屏幕宽度档位变化最自然；
+         写进代码就要处理"什么时候重算"，而旋转 / 分屏时并不一定会重建 Fragment，
+         很容易出现"横屏进过设置页、转回竖屏后边框还在"的残留。
+         dimen 由资源系统在配置变更时自动重取，没有这个问题。
+
+         为什么不用 constraintWidth_max：
+         对 FrameLayout / LinearLayout 子 View 无效（ViewGroup 一律忽略该属性），
+         对 RecyclerView 在 0dp+双边约束下也没能生效（实测仍铺满）。
+         padding 是所有 View 都认的，最稳。 -->
+    <dimen name="main_content_horizontal_padding">8dp</dimen>
+</resources>

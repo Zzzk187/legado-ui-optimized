@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  订阅页（RSS）网格项。
+
+  改造前：每个订阅源是一张白色大卡片（bg_bookshelf_item），卡片里图标底下
+  还垫着一块浅灰圆角贴片（v_icon_chip）。两块背景叠在图标后面，显得又厚又杂。
+
+  现在：去掉白色大卡片和灰贴片，整项透明，只剩图标 + 名字直接落在页面底色上，
+  和书单/发现页的清爽网格一致。图标放大到 48dp 居中，靠自身圆角呈现，
+  不再需要贴片去隔离白底 favicon —— 去掉白卡后页面本身就是浅/深底色，
+  白底 favicon 落在上面不会像贴在天蓝底上那样变成一块孤立的白砖。
+
+  ⚠️ id 必须保留：RssAdapter 按 id 取 tvName / ivIcon；长按菜单锚在 ivIcon 上，
+     点击与长按都绑在 root，所以 root 必须是可点的外层容器。
+  ⚠️ ripple 用 foreground 表达（selectableItemBackground），不要另包一层 ——
+     去掉卡片背景后，这个 ripple 就是点击区域唯一的视觉反馈，更要保留。
+  ⚠️ 别给 ivIcon 加 tint：tint 会把彩色 logo 抹成单色，品牌识别度直接没了。
+  ⚠️ padding=7dp 保留：它是网格项之间的间隙，去掉会让相邻图标贴到一起。
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:padding="7dp"
+    android:scrollbars="none">
+
+    <!-- 图标：无灰贴片、无白卡，48dp 直接居中落在页面底色上 -->
+    <io.legado.app.ui.widget.image.FilletImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="centerCrop"
+        android:scrollbars="none"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:radius="12dp" />
+
+    <TextView
+        android:id="@+id/tv_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="4dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginBottom="12dp"
+        android:ellipsize="end"
+        android:gravity="top|center_horizontal"
+        android:lineSpacingExtra="2dp"
+        android:lines="2"
+        android:scrollbars="none"
+        android:textColor="@color/tv_text_summary"
+        android:textSize="12.5sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/iv_icon"
+        tools:text="少数派" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

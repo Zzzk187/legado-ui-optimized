@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  发现页"书源折叠卡"的背景（常态 + 按压/焦点）。
+
+  改造前每个书源只是 6dp 圆角的半透明色块（bg_find_book_group，transparent10），
+  在浅色面上几乎看不出边界，一屏十几条书源连成一片，分组感全靠文字分隔。
+  现在给每条书源一张真正的卡片：白面 + 14dp 圆角，条目间距交给外层 padding。
+
+  为什么一个 selector 里同时表达底色和状态：item 布局被电视端复用，
+  一个 View 只有一份 background，focus 反馈不能另开一层（约束会全要重排）。
+  selector 是"先匹配命中者"，所以 focused/pressed 必须排在常态之前。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/btn_bg_press" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bookshelf_item_card_pressed" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bookshelf_item_card" />
+            <corners android:radius="14dp" />
+            <stroke android:width="1dp" android:color="@color/md3_surface_variant" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置项：图标圆底 + 标题 + 摘要。
+
+      改动要点：
+      - 图标 24dp 包进 34dp 的圆底 FrameLayout（bg_pref_icon），图标本身缩到 19dp 并染成强调色，
+        于是每张卡片左侧都有一个稳定的视觉锚点，而不是一串小灰块。
+      - 标题 15sp 常规字重、摘要 12sp；原来是 16sp + 14sp，
+        两行都偏大导致 13 张卡片堆起来像一面墙。
+      - 摘要默认单行省略：乐多德的摘要多是长句说明，原来两行会让卡片高度参差。
+      - 右侧箭头给一个固定的 chevron，表示"可点进去"（开关类由 preference_widget 覆盖位置）。
+        箭头不在代码里控制，纯静态装饰，任何 Preference 都适用。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="12dp"
+    android:layout_marginRight="12dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="0dp"
+    android:background="@drawable/bg_md3_card_item"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingLeft="14dp"
+    android:paddingTop="12dp"
+    android:paddingRight="14dp"
+    android:paddingBottom="12dp">
+
+    <FrameLayout
+        android:id="@+id/preference_icon_frame"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginRight="14dp"
+        android:background="@drawable/bg_pref_icon">
+
+        <ImageView
+            android:id="@+id/preference_icon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:visibility="visible"
+            tools:ignore="ContentDescription,RtlHardcoded,UseAppTint" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/preference_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:text="@string/title"
+            android:textColor="@color/primaryText"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/preference_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/default1"
+            android:textColor="@color/tv_text_summary"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/preference_widget"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginLeft="8dp"
+        android:gravity="right|center_vertical"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:ignore="RtlHardcoded" />
+
+    <ImageView
+        android:id="@+id/preference_arrow"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="6dp"
+        android:alpha="0.4"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_right"
+        android:tint="@color/tv_text_summary" />
+
+</LinearLayout>

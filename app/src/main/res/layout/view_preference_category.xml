@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置分组标题（"设置" / "关于" 之类）。
+
+      改造前：12dp 空白 + 一行 accent 色的裸文本 + 12dp 空白。accent 色在这套
+      墨色体系里接近黑，和正文字色几乎拉不开，分组看起来像误排的正文；
+      而且它没有左侧缩进对齐（paddingLeft 20dp，卡片是 12dp 外边距 + 14dp 内衬），
+      和卡片里的标题错开一大截。
+
+      改造后：改成 iOS 设置页那种"小号 + 字距 + 弱化色"的节标题——
+      11sp、letterSpacing 0.08、tv_text_summary 色，左边距与卡片内文字对齐（26dp）。
+      分组靠"字号跳变 + 留白"成立，不靠颜色。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/preference_divider_above"
+        android:layout_width="match_parent"
+        android:layout_height="22dp" />
+
+    <TextView
+        android:id="@+id/preference_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:letterSpacing="0.08"
+        android:paddingLeft="28dp"
+        android:paddingTop="0dp"
+        android:paddingRight="26dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/tv_text_summary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:ignore="RtlHardcoded,RtlSymmetry"
+        tools:text="设置" />
+
+    <View
+        android:id="@+id/preference_divider_below"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+</LinearLayout>

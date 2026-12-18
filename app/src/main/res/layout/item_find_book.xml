@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  发现页"书源折叠条"。
+
+  改造点（对齐书架卡片的层级逻辑）：
+  · 书源名从默认 14sp 常规体提到 15sp / 中等字重，行高交给 padding 撑；
+  · 右侧箭头弱化并统一 18dp，展开态由代码切成 ic_arrow_down，语义是"可展开"；
+  · 整条是一张带 1dp 描边的白卡（bg_find_book_card），展开出来的 flexbox
+    仍在卡片内部，所以点开后视觉上是一个整体，而不是"标题一块、按钮一群"。
+
+  ⚠️ id 全部保持原名：ExploreAdapter 直接按 id 取 ll_title / tv_name /
+  iv_status / rotate_loading / flexbox，改名字会编译不过。
+  ⚠️ root 保留 android:focusable="true" 与电视端焦点反馈（bg_find_book_card
+  里已含 state_focused 分支）。Adapter 会重新 setPadding，这里给的是默认值。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_find_book_card"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ll_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:gravity="center_vertical"
+        android:minHeight="52dp"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingTop="12dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/primaryText"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="起点中文" />
+
+        <io.legado.app.ui.widget.anima.RotateLoading
+            android:id="@+id/rotate_loading"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:layout_marginRight="8dp"
+            android:visibility="gone"
+            app:loading_width="1dp"
+            tools:ignore="RtlHardcoded" />
+
+        <ImageView
+            android:id="@+id/iv_status"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:alpha="0.45"
+            android:src="@drawable/ic_arrow_right"
+            app:tint="@color/secondaryText"
+            tools:ignore="ContentDescription" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/flexbox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="2dp"
+            android:overScrollMode="never"
+            android:padding="3dp"
+            android:visibility="gone"
+            app:dividerDrawable="@drawable/shape_space_divider"
+            app:flexDirection="row"
+            app:flexWrap="wrap"
+            app:showDivider="middle" />
+
+    </FrameLayout>
+
+</LinearLayout>

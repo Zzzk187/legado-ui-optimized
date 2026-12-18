@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Material 3 设计令牌（亮色） =====
+         配色思路：墨黑主色 + 纸白底 + 赭石点缀。
+         为什么放弃原墨绿 / 靛青：
+         - 墨绿 #2F5D50 在浅灰底上饱和度偏高，长看会显"生"；
+         - 靛青 #2C4A6E 落在紫蓝象限，浅底上会泛出一层脏紫（用户反馈的原话）。
+         现在这套是"纸与墨"的中性体系：底是极浅暖灰（像纸），
+         文字是近墨黑，强调色只出现在该被看见的地方（选中态、开关、链接）。
+         强调色 #1F4A3F 比旧墨绿更暗、更低饱和，接近印刷油墨，
+         所以它能压在浅底上而不"跳"，也可以直接当正文强调字色。 -->
+    <color name="md3_primary">#1F4A3F</color>
+    <color name="md3_primary_dark">#163629</color>
+    <color name="md3_primary_container">#E3ECE8</color>
+    <color name="md3_surface">#F6F6F4</color>
+    <color name="md3_surface_container">#FFFFFF</color>
+    <color name="md3_surface_variant">#EDEDEA</color>
+
+    <color name="primary">@color/md3_primary_container</color>
+    <color name="primaryDark">@color/md3_primary_dark</color>
+    <color name="accent">@color/md3_primary</color>
+
+    <color name="disabled">@color/md_light_disabled</color>
+
+    <color name="divider">#66666666</color>
+
+    <color name="lightBlue_color">#FF578FCC</color>
+
+    <color name="error">#eb4333</color>
+    <color name="success">#439b53</color>
+
+    <color name="night_mask">#00000000</color>
+
+    <color name="background">@color/md3_surface</color>
+    <color name="background_card">@color/md3_surface_container</color>
+    <color name="background_menu">@color/md3_surface_variant</color>
+    <color name="background_prefs">#7fffffff</color>
+
+    <!-- 卡片细节：1dp 极浅描边 + 分隔线，靠线条而非色块建立层次 -->
+    <color name="card_stroke">#12000000</color>
+    <color name="card_stroke_strong">#1C000000</color>
+
+    <color name="transparent">#00000000</color>
+
+    <color name="transparent10">#10000000</color>
+    <color name="transparent20">#20000000</color>
+    <color name="transparent30">#30000000</color>
+    <color name="transparent50">#50000000</color>
+    <color name="photo_viewer_scrim">#E6000000</color>
+
+    <color name="highlight">#d3321b</color>
+
+    <color name="btn_bg_press">#0F000000</color>
+    <color name="btn_bg_press_2">#14000000</color>
+    <color name="btn_bg_press_tp">#1A000000</color>
+
+    <color name="card_bg_water">#69fdfdfd</color>
+    <color name="card_border_water">#39424242</color>
+
+    <color name="tv_btn_normal_black">#737373</color>
+    <color name="tv_btn_press_black">#adadad</color>
+
+    <!-- 文字层级：墨黑 → 次级 → 辅助，三级拉开而不是靠颜色区分 -->
+    <color name="primaryText">#DE121212</color>
+    <color name="secondaryText">#8A121212</color>
+    <color name="tv_text_summary">#8A3D3D3D</color>
+    <color name="tv_text_book_detail">#dfdfdf</color>
+    <color name="menu_color_default">#383838</color>
+
+
+    <color name="tv_text_button_nor">#efefef</color>
+
+    <color name="light_translucent">#23000000</color>
+    <color name="common_gray">#EEEEEE</color>
+    <color name="darker_gray">#aaaaaaaa</color>
+
+    <!-- 分格线背景色 -->
+    <color name="bg_divider_line">#8fe0e0e0</color>
+    <!--statusBarBackground-->
+    <color name="status_bar_bag">#19000000</color>
+    <color name="navigation_bar_bag">#f4f4f4</color>
+
+    <!--base-color-->
+    <color name="translucent">#99343434</color>
+    <color name="black">#000000</color>
+    <color name="white">#ffffff</color>
+
+    <!-- btn -->
+    <color name="btn_write">#ffffffff</color>
+    <color name="btn_write_press">#efe0e0e0</color>
+
+    <!--"control" means checkbox / radio button-->
+
+    <!--LIGHT-->
+    <!--12%-->
+    <color name="ate_switch_track_disabled_light">#1F000000</color>
+    <color name="ate_button_disabled_light">#1F000000</color>
+    <!-- 26% -->
+    <color name="ate_control_disabled_light">#43000000</color>
+    <color name="ate_switch_track_normal_light">#43000000</color>
+    <color name="ate_button_text_disabled_light">#43000000</color>
+    <!-- 38% -->
+    <color name="ate_text_disabled_light">#61000000</color>
+    <!-- 54% -->
+    <color name="ate_secondary_text_light">#8A000000</color>
+    <color name="ate_icon_light">#8A000000</color>
+    <color name="ate_control_normal_light">#8A000000</color>
+    <!-- 87% -->
+    <color name="ate_primary_text_light">#DE000000</color>
+    <!--Grey 50, #FAFAFA, Opacity  100%-->
+    <color name="ate_switch_thumb_normal_light">#FFFAFAFA</color>
+    <!--Grey 400, #BDBDBD, Opacity  100%-->
+    <color name="ate_switch_thumb_disabled_light">#FFBDBDBD</color>
+    <!---->
+    <color name="ate_navigation_drawer_selected_light">#E8E8E8</color>
+
+    <!--DARK-->
+    <!--10%-->
+    <color name="ate_switch_track_disabled_dark">#1AFFFFFF</color>
+    <!--12%-->
+    <color name="ate_button_disabled_dark">#1F000000</color>
+    <!-- 30% -->
+    <color name="ate_control_disabled_dark">#4DFFFFFF</color>
+    <color name="ate_switch_track_normal_dark">#4DFFFFFF</color>
+    <color name="ate_button_text_disabled_dark">#4DFFFFFF</color>
+    <color name="ate_text_disabled_dark">#4DFFFFFF</color>
+    <!-- 70% -->
+    <color name="ate_secondary_text_dark">#B3FFFFFF</color>
+    <color name="ate_icon_dark">#B3FFFFFF</color>
+    <color name="ate_control_normal_dark">#B3FFFFFF</color>
+    <!-- 100% -->
+    <color name="ate_primary_text_dark">#FFFFFFFF</color>
+    <!--Grey 400, #BDBDBD, Opacity  100%-->
+    <color name="ate_switch_thumb_normal_dark">#FFBDBDBD</color>
+    <!--Grey 800, #424242, Opacity 100%-->
+    <color name="ate_switch_thumb_disabled_dark">#FF424242</color>
+    <!---->
+    <color name="ate_navigation_drawer_selected_dark">#202020</color>
+
+    <color name="book_ant_10">#141414</color>
+    <color name="reviewContentText">#CC000000</color>
+    <color name="reviewCardStroke">#16000000</color>
+    <color name="reviewBadgeBg">#12000000</color>
+</resources>

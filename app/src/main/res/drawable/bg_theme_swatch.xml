@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主题色卡圆点：纯白填充，实际颜色由 backgroundTintList 在代码里指定；
+     描边保证浅色色卡在浅背景上仍然可见。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#FFFFFF" />
+    <stroke android:width="1.5dp" android:color="#33000000" />
+    <size android:width="22dp" android:height="22dp" />
+</shape>

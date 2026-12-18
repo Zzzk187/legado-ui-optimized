@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <io.legado.app.ui.widget.TitleBar
+        android:id="@+id/title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:attachToActivity="false"
+        app:contentLayout="@layout/view_search"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/rss" />
+
+    <!-- 订阅页是 4 列网格（spanCount=4）。
+         1920 宽下 4 列会被摊到 480px 一列，图标之间空得像隔了条马路。
+
+         这里**不用** constraintWidth_max：本控件是 RecyclerViewAtPager2
+         （RecyclerView 子类），实测在 0dp + 双边约束 + constrainedWidth 下
+         仍然按 match_parent 铺满，限宽被吃掉了。
+         改用更朴素也更可靠的做法 —— 直接给列表加横向 padding，
+         内容自然向内收；配合 clipToPadding=false（RecyclerViewAtPager2 默认行为）
+         滚动时内容可以滑进 padding 区，不会出现硬边。
+         120dp 两侧 = 屏宽 1920px 下内容区约 1200px，4 列各 300px 左右，比例正常。
+         手机上 120dp 会吃掉太多，所以用小屏判断不合适 —— 直接交给
+         values/dimens 在不同宽度下给不同值（见 dimen 定义）。 -->
+    <io.legado.app.ui.widget.recycler.RecyclerViewAtPager2
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/main_content_horizontal_padding"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:layout_constraintTop_toBottomOf="@id/title_bar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:spanCount="@integer/rss_grid_span"
+        tools:listitem="@layout/item_rss" />
+
+    <TextView
+        android:id="@+id/tv_empty_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:gravity="center"
+        android:visibility="gone"
+        android:text="@string/rss_source_empty"
+        app:layout_constraintTop_toBottomOf="@+id/title_bar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        tools:text="TextView" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 卡片条目背景：纯白/深灰载体 + 1dp 极浅描边，靠线条而非色块分层。
+     按压态为中性灰水波纹替代色，颜色走 @color 引用以兼容 DayNight 与动态换肤。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/btn_bg_press" />
+            <corners android:radius="14dp" />
+            <stroke android:width="1dp" android:color="@color/card_stroke" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/btn_bg_press" />
+            <corners android:radius="14dp" />
+            <stroke android:width="1dp" android:color="@color/card_stroke" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/background_card" />
+            <corners android:radius="14dp" />
+            <stroke android:width="1dp" android:color="@color/card_stroke" />
+        </shape>
+    </item>
+</selector>

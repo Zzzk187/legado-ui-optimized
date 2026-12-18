@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  对话框的"玻璃"。
+
+  和阅读页那两块浮层不是一个东西，别指望它能真模糊 ——
+  对话框在**独立的 Window** 里，背后没有可截的兄弟 View，
+  想真模糊得靠系统级 blur-behind（普通 App 拿不到）。
+  所以这里只做玻璃的另外两个特征：
+
+  1. **半透明表面**：透出底下一点内容，界面不再是"贴上来的白纸"。
+     令牌用 glass_surface_panel（亮 78% 白 / 暗 85% 黑），
+     和浮层面板同一套色，全局材质才统一。
+  2. **1dp 描边 + 24dp 圆角**：玻璃的边缘必须有"厚度感"。
+     纯色块加圆角只是圆角卡片；有了这条比表面暗一点的细边，
+     边界才立得住，看起来像一块有体积的材质。
+  3. 外层 inset 撑出阴影空间：windowBackground 铺满整个 window，
+     不留空隙的话系统阴影会被裁掉，对话框像是直接贴在屏幕上。
+     但 inset 要对称、且小：只给 bottom 会让内容整体偏上，
+     卡片下方多出一截白边，看起来像"下边框特别厚"。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 四边各留 4dp 给阴影，对称才不会把内容顶偏 -->
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_surface_panel" />
+            <corners android:radius="24dp" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/glass_stroke_panel" />
+        </shape>
+    </item>
+</layer-list>

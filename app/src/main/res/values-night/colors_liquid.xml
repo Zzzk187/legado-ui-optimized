@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     液态玻璃令牌（暗色）
+
+     暗色玻璃靠白色低 alpha「提亮」而不是铺白底——铺白底会整屏发灰。
+     这里与亮色版的策略差异要说清楚：
+
+     亮色版可以降到 62%（糊面垫底、白底提亮，透什么都还是浅色）；
+     暗色版必须更高（70%），因为夜读场景下：
+     1. 背后深色内容糊开之后本来就接近黑，再压低 alpha 就看不出"有层玻璃"了；
+     2. 夜读对可读性更敏感，糊面里透出的高频色块更容易让眼睛累。
+     所以暗色宁可少透一点，换来图标文字的稳。
+     ============================================================ -->
+<resources>
+    <color name="glass_surface_nav">#B31C1C1E</color>
+    <color name="glass_highlight_nav">#2EFFFFFF</color>
+    <color name="glass_stroke_nav">#1FFFFFFF</color>
+    <color name="glass_selected_nav">#1F8FB3A5</color>
+
+    <!-- 通用浮层面板：暗色下比亮色再高一点（见亮色版注释） -->
+    <color name="glass_surface_panel">#D91C1C1E</color>
+    <color name="glass_stroke_panel">#1FFFFFFF</color>
+
+    <!-- 书架书籍卡片：
+         暗色下卡片要比页面底（#111112）**更亮**才有"浮起来"的感觉 ——
+         这和亮色相反（亮色是往白靠）。#1F1F21 比底色高 14 级亮度，
+         刚好在暗环境里看得出边界，又不会白得刺眼。
+         按压态往亮里走（#262628），因为暗色下"按下去"= 更亮的底。 -->
+    <color name="bookshelf_item_card">#1F1F21</color>
+    <color name="bookshelf_item_card_pressed">#262628</color>
+
+    <!-- 订阅页图标外圈：暗色下白图标贴着深卡片，需要更明显的轮廓来收边 -->
+
+    <color name="rss_icon_ring">#33FFFFFF</color>
+
+    <!-- 订阅页图标遮罩：**这是本次修复的关键**
+         白色 favicon 在 #1F1F21 卡片上是 100% 对比度的一块白砖。
+         压暗到 alpha 0x2E（18%）之后，白底会退成中灰（约 #B8B8B8 落地感），
+         仍然能看清 logo 的形状与颜色，但不再是画面里最亮的东西。
+         取 18% 而非更高（30%+）的原因：再压下去彩色 logo（小说拾遗的
+         黄圆、乌雲净化的橙）会明显发灰，就把品牌色一并牺牲掉了。
+         用法：盖在图标上，不要放进图标 src 的 tint（会抹平彩色）。 -->
+    <color name="rss_icon_scrim">#2E121214</color>
+    <color name="rss_icon_chip">#2A2A2D</color>
+</resources>
