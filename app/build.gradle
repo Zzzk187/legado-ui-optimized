@@ -23,9 +23,10 @@ static def releaseTime() {
 def name = "legado"
 def version = "3." + releaseTime()
 def versionCodeValue = 30000
-// Preserve the published code at this point, then ignore GitHub wrapper merge commits.
-def versionCodeBaseCommit = '9639f027fbc8cfdf57ce136a9e0c98829a235aef'
-def versionCodeAtBase = 37540
+// 新仓以干净的初始 commit 为计数基点；其后每个 commit 使 versionCode +1。
+// 首个完善提交 count=1 → 38545，与 v3.26121701 release 的 APK 版本一致。
+def versionCodeBaseCommit = '1df2b05f0e257783ff2731353edda7cb25a69fa5'
+def versionCodeAtBase = 38544
 try {
     def gitCount = providers.exec {
         commandLine 'git', 'rev-list', "${versionCodeBaseCommit}..HEAD", '--count', '--no-merges'

@@ -2,9 +2,16 @@
 
 # 阅读 UI 优化版
 
+[![Release](https://img.shields.io/github/v/release/Zzzk187/legado-ui-optimized?style=flat-square)](https://github.com/Zzzk187/legado-ui-optimized/releases)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg?style=flat-square)](https://www.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.x-7F52FF.svg?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+
 **Legado（开源阅读）的 Material 3 现代化改造分支**
 
 基于 [LegadoTeam/legado](https://github.com/LegadoTeam/legado) 上游源码，专注界面现代化与性能优化，功能保持上游一致。
+
+[下载最新版本](https://github.com/Zzzk187/legado-ui-optimized/releases/latest) · [更新日志](CHANGELOG.md) · [报告问题](https://github.com/Zzzk187/legado-ui-optimized/issues)
 
 </div>
 
