@@ -1,6 +1,7 @@
 package io.legado.app.help.config
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.util.DisplayMetrics
@@ -71,11 +72,13 @@ object ThemeConfig {
         applyTheme(context)
         initNightMode()
         BookCover.upDefaultCover()
-        if (recreateAllActivities) {
-            LifecycleHelp.recreateActivities()
-        } else {
-            postEvent(EventBus.RECREATE, "")
-        }
+        // 主题切换必须重建所有存活的 Activity：原先默认分支走 postEvent(RECREATE)，
+        // 而 LiveEventBus 的 post 是非粘性的，只分发给当前处于活跃状态的 observer。
+        // 从设置页切亮/暗时 MainActivity 在后台收不到事件，返回后仍按旧主题渲染，
+        // 必须杀进程重进才生效，各页面亮暗不一致就显得"乱"。
+        // LifecycleHelp 直接重建栈里全部存活 Activity，不依赖事件分发，切换即时生效
+        // （与 WallpaperTheme 的换色路径一致）。参数保留仅为兼容现有调用方。
+        LifecycleHelp.recreateActivities()
     }
 
     fun applyDayNightInit(context: Context) {
@@ -417,7 +420,24 @@ object ThemeConfig {
     /**
      * 更新主题
      */
-    fun applyTheme(context: Context) = with(context) {
+    fun applyTheme(context: Context) {
+        // 冷启动时 initNightMode() 尚未执行,appCtx.configuration 仍是系统亮色;
+        // 直接用它 getCompatColor 会把 values/ 的亮色当夜间 fallback 固化进偏好,
+        // 使夜间模式冷启动主界面仍是亮色。按目标模式显式构造对应 uiMode 的 context
+        // 解析资源,取色与调用时机无关(切换路径同样受益,并能自愈已污染的偏好)。
+        val themeContext = if (AppConfig.isEInkMode) {
+            context
+        } else {
+            val conf = Configuration(context.resources.configuration)
+            val nightBits = conf.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()
+            conf.uiMode = nightBits or if (AppConfig.isNightTheme) {
+                Configuration.UI_MODE_NIGHT_YES
+            } else {
+                Configuration.UI_MODE_NIGHT_NO
+            }
+            context.createConfigurationContext(conf)
+        }
+        with(themeContext) {
         when {
             AppConfig.isEInkMode -> {
                 ThemeStore.editTheme(this)
@@ -496,6 +516,7 @@ object ThemeConfig {
                     .apply()
             }
         }
+    }
     }
 
     fun clearBg(context: Context) {

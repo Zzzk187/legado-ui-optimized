@@ -150,6 +150,11 @@ class BookshelfFragment1() : BaseBookshelfFragment(R.layout.fragment_bookshelf1)
          */
         override fun getItemPosition(any: Any): Int {
             val fragment = any as BooksFragment
+            // Activity 重建时部分页的 View 已 onDestroyView,此时 setEnableRefresh/upBookSort
+            // 访问 binding 会抛 "getView() is null" 崩溃。View 销毁的页无需刷新,直接返回 POSITION_UNCHANGED。
+            if (fragment.view == null) {
+                return POSITION_UNCHANGED
+            }
             val position = fragment.position
             val group = bookGroups.getOrNull(position)
             if (fragment.groupId != group?.groupId) {
