@@ -467,7 +467,9 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
      * 如果重启太快fragment不会重建,这里更新一下书架的排序
      */
     override fun recreate() {
-        (fragmentMap[getFragmentId(0)] as? BaseBookshelfFragment)?.run {
+        // 书架页 View 已被销毁(如 ViewPager 预加载页在非当前页)时不能 upSort,
+        // 其内部会访问 binding / viewLifecycleOwner 而崩溃; View 重建时 onFragmentCreated 会重新初始化。
+        (fragmentMap[getFragmentId(0)] as? BaseBookshelfFragment)?.takeIf { it.view != null }?.run {
             upSort()
         }
         super.recreate()

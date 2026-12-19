@@ -178,6 +178,8 @@ class BookshelfFragment2() : BaseBookshelfFragment(R.layout.fragment_bookshelf2)
     }
 
     private fun initBooksData() {
+        // View 已销毁时不能访问 binding / viewLifecycleOwner; View 重建时 onFragmentCreated 会重新调用本方法。
+        if (view == null) return
         upNavigationIcon()
         if (groupId == BookGroup.IdRoot) {
             if (isAdded) {
